@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rania Nour, AI engineer</title>
+<meta name="description" content="Projects by Rania Nour, an AI engineer in Cairo working on computer vision, LLM agents and retrieval.">
+<meta property="og:title" content="Rania Nour, AI engineer">
+<meta property="og:description" content="Computer vision, LLM agents and retrieval, with the test results.">
+<meta property="og:image" content="https://rania334.github.io/portfolio/assets/lane.jpg">
+<meta property="og:url" content="https://rania334.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23ffc81f' stroke='%23141414' stroke-width='2.5' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<nav aria-label="Main"><div class="in">
+  <b><a href="#top">Rania Nour</a></b>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header id="top">
+  <div class="in">
+    <div>
+      <h1>Rania Nour builds AI that checks its own answers</h1>
+      <p class="lede">I'm an AI engineer in Cairo. I work on computer vision, LLM agents and search over documents, and I measure how often they are wrong.</p>
+      <div class="go"><a href="#work">See projects</a><a href="https://github.com/Rania334">GitHub</a><a href="mailto:ranianour334@gmail.com">Email me</a></div>
+    </div>
+    <figure class="cam">
+      <video id="road" src="assets/lane.mp4" poster="assets/lane.jpg" muted loop playsinline preload="auto" aria-label="Road video with the detected lane drawn over it"></video>
+      <button class="pause" data-for="road">Play</button>
+      <figcaption>
+        <svg class="trace" id="trace" role="img" aria-label="Distance from the lane centre over ten seconds, between 8 percent left and 2 percent right"></svg>
+        My <a href="https://github.com/Rania334/lane-detection">lane detector</a> on a road video. The line shows how far the car is from the lane centre, which is what a steering controller needs.
+      </figcaption>
+    </figure>
+  </div>
+  <div class="lane" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="work"><div class="in">
+  <h2>Projects</h2>
+  <p class="sub">Four to start with. Each one has its results, including what went wrong.</p>
+
+  <article class="case">
+    <figure><div class="plan"><img src="assets/floorplan.png" width="1000" height="1039" loading="lazy" alt="Floor plan with each room outlined in colour, doors marked red and windows marked blue"></div>
+      <figcaption class="cap">Every outline, door and window here comes from the model's answer. Drawing adapted from Swiss Dwellings (CC BY 4.0).</figcaption></figure>
+    <div>
+      <h3>Floor plan checker</h3>
+      <p>A vision model reads a floor plan, and plain geometry decides whether to believe it. Rooms can't overlap, and every door has to sit in a wall. If the answer fails twice, the drawing goes to a person.</p>
+      <ul class="bars" aria-label="Building-rule verdicts that were correct">
+        <li>Small model, first answer<b>83%</b><i style="--v:83%"></i></li>
+        <li>Small model, after checks and one retry<b>95%</b><i style="--v:95%"></i></li>
+        <li>Small model, large one only if checks fail<b>98%</b><i style="--v:98%"></i></li>
+        <li class="top">Large model, after checks and one retry<b>100%</b><i style="--v:100%"></i></li>
+      </ul>
+      <p class="note">Share of building-rule verdicts that were correct: 60 verdicts on 12 drawings, so this is a small pilot. The large model cost about 17 times more per drawing than the small one.</p>
+      <p class="tools">Claude, LangGraph, Shapely, Pydantic</p>
+      <div class="links"><a href="https://github.com/Rania334/floor-plan-checker">Code and results</a></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <figure class="team">
+      <div><h4>With a planner in charge</h4>
+        <svg viewBox="0 0 200 150" fill="none" stroke="#141414" stroke-width="4" role="img" aria-label="A planner sends work to three researchers, who all report to a writer"><path d="M100 24 36 75M100 24v51M100 24l64 51M36 75l64 51M100 75v51M164 75l-64 51"/><g fill="#141414"><circle cx="100" cy="24" r="15"/><circle cx="100" cy="126" r="15"/></g><g fill="#fff"><circle cx="36" cy="75" r="13"/><circle cx="100" cy="75" r="13"/><circle cx="164" cy="75" r="13"/></g></svg>
+        <dl><div><dt>Found the right paper</dt><dd>27 of 28</dd></div><div><dt>Cost of the test</dt><dd>$0.057</dd></div></dl></div>
+      <div><h4>Agents pass work along</h4>
+        <svg viewBox="0 0 200 150" fill="none" stroke="#fff" stroke-width="4" role="img" aria-label="Three agents hand work to each other, and the last one passes it to a writer"><path d="M36 40h128M36 40l64 48M164 40l-64 48M100 88v38"/><g fill="#202327"><circle cx="36" cy="40" r="13"/><circle cx="164" cy="40" r="13"/><circle cx="100" cy="82" r="13"/></g><circle cx="100" cy="130" r="13" fill="#fff"/></svg>
+        <dl><div><dt>Found the right paper</dt><dd>24 of 28</dd></div><div><dt>Cost of the test</dt><dd>$0.030</dd></div></dl></div>
+    </figure>
+    <div>
+      <h3>Paper research agents</h3>
+      <p>Ask a question about computer vision, and agents search 300 paper abstracts for the answer. Every finding needs a quote, and code checks that the quote really is in the paper. If nothing passes, the system says it doesn't know.</p>
+      <p>I built it two ways to compare them. The team without a planner rarely acted like a team: in 21 of 28 questions, the first agent finished alone.</p>
+      <p class="note">One run on questions I wrote myself. A gap of three questions is small.</p>
+      <p class="tools">LangGraph, Qdrant, FastAPI, Claude</p>
+      <div class="links"><!--LINK:paper-research-agents--><span>Code coming to GitHub soon</span><!--/LINK--></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <figure><div class="vid"><video id="phone" src="assets/phone.mp4" poster="assets/phone.jpg" muted loop playsinline preload="metadata" aria-label="Overhead camera view of a seated person holding a phone, with a green box marked in use"></video><button class="pause" data-for="phone">Play</button></div>
+      <figcaption class="cap">The face is blurred by the program itself.</figcaption></figure>
+    <div>
+      <h3>Phone usage detection</h3>
+      <p>Finding a phone in a video is easy. Knowing whether someone is using it is harder. This combines object detection, body pose and tracking, then reports when each phone was in use.</p>
+      <p>My first version found nothing on security camera footage. The detector was shrinking each frame until the phone was about 22 pixels wide.</p>
+      <div class="dots">
+        <div><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p style="margin:0"><b>0 of 10</b> frames at 640 px</p></div>
+        <div class="y"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p style="margin:0"><b>10 of 10</b> frames at 1280 px</p></div>
+      </div>
+      <p class="note">Frames where the phone was found. Tested on one short clip, so there is no overall accuracy figure yet.</p>
+      <p class="tools">YOLOv8, YOLOv8-pose, ByteTrack, OpenCV</p>
+      <div class="links"><a href="https://github.com/Rania334/phone-usage-detection">Code and demo</a></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <figure><img src="assets/gradcam.jpg" width="900" height="900" loading="lazy" alt="One chest X-ray, then three heatmaps showing that each model focused on a different area">
+      <figcaption class="cap">Top left is a healthy X-ray. The others show where each model looked: frozen (top right), last layers retrained (bottom left), everything retrained (bottom right).</figcaption></figure>
+    <div>
+      <h3>Reading chest X-rays</h3>
+      <p>I adapted a network trained on everyday photos to spot pneumonia, in three ways. All three get the X-ray shown here right, yet each looks somewhere different. One focuses below the lungs, so a right answer doesn't prove it looked in the right place.</p>
+      <ul class="bars" aria-label="Accuracy on 624 test X-rays">
+        <li>Frozen network, new final layer<b>86.1%</b><i style="--v:86.1%"></i></li>
+        <li>Last layers retrained<b>92.9%</b><i style="--v:92.9%"></i></li>
+        <li>Everything retrained<b>93.8%</b><i style="--v:93.8%"></i></li>
+      </ul>
+      <p class="note">Accuracy on 624 test images. The top two are too close to call. I later fixed two problems in the code and haven't retrained since, so a new run will differ a little.</p>
+      <p class="tools">PyTorch, ResNet-50, Grad-CAM, FastAPI</p>
+      <div class="links"><a href="https://github.com/Rania334/chest-xray-transfer-learning">Code and results</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>More projects</h2>
+  <ul class="more">
+    <li><strong>Kitchen assistant</strong><p>An Arabic and English agent that uses a database, and asks before it changes anything. It chose the right action in 18 of 18 test requests.</p><!--LINK:kitchen-assistant--><span>Code soon</span><!--/LINK--></li>
+    <li><strong>Split payments API</strong><p>Several people pay one order. It handles repeated requests, lost messages, and two payments arriving at the same moment.</p><a href="https://github.com/Rania334/split-payments-api">Code</a></li>
+    <li><strong>Fine-tuning a small LLM</strong><p>What matters when training Phi-3-mini on medical questions. A 16 times smaller adapter scored just as well.</p><a href="https://github.com/Rania334/qlora-medical-qa">Code</a></li>
+    <li><strong>Arabic CV bias audit</strong><p>Does a model score a CV differently for a woman? I found no clear effect, after catching a mistake in my own first analysis.</p><a href="https://github.com/Rania334/arabic-cv-bias-audit">Code</a></li>
+    <li><strong>Exercise rep counter</strong><p>Tracks the body from a webcam, measures joint angles and counts only full repetitions.</p><a href="https://github.com/Rania334/pose-rep-counter">Code</a></li>
+    <li><strong>Obstacle warning on a Raspberry Pi</strong><p>A camera and a distance sensor decide together when to warn someone walking.</p><a href="https://github.com/Rania334/pi-obstacle-detection">Code</a></li>
+    <li><strong>Lane detection</strong><p>The video at the top of this page. Classical computer vision with no training, built on an open-source project by Kemal Ficici.</p><a href="https://github.com/Rania334/lane-detection">Code</a></li>
+    <li><strong>Insomnia from brain signals</strong><p>A neural network that sorts EEG recordings. My graduation project, rated Excellent.</p><a href="https://github.com/Rania334/EEG_Insomnia_Classifier">Code</a></li>
+  </ul>
+</div></section>
+
+<section class="dark" id="research"><div class="in">
+  <h2>Research</h2>
+  <div class="two">
+    <div>
+      <h3>Why an LLM slows down on a Raspberry Pi</h3>
+      <p>"Two Steady States, Not a Threshold", NILES 2026. I'm the only author, and it was selected for an oral presentation.</p>
+      <ul class="facts">
+        <li>I ran the same test 18 times with the same memory limit. After the sixth run the speed dropped by 30%, and it never fully came back.</li>
+        <li>The slowdown comes from reading the model's weights from the SD card again and again, not from swapping.</li>
+        <li>Four of my measuring tools said they worked while measuring nothing. The paper explains each one.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/Rania334/pi-llm-memory-study">Code and data</a><a href="https://doi.org/10.5281/zenodo.22691348">Zenodo archive</a></div>
+    </div>
+    <figure>
+      <p style="margin:0 0 8px;font-weight:700">Writing speed in each run, in tokens per second</p>
+      <svg class="chart" id="runs" role="img" aria-label="Speed averages 3.83 tokens per second in runs 1 to 6 and 2.67 in runs 7 to 18"></svg>
+      <p id="tip" aria-live="polite">One board, one SD card, one model. What triggers the drop is still unknown.</p>
+      <details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Run</th><th>Tokens per second</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+    </figure>
+  </div>
+</div></section>
+
+<section id="experience"><div class="in">
+  <h2>Experience</h2>
+  <ul class="jobs">
+    <li><div><h3>AI Engineer, Volafolio</h3><p class="when">October 2025 to now, remote</p></div>
+      <div><ul>
+        <li>I build systems that pull facts out of long financial documents, where each answer has to be traced back to the source text.</li>
+        <li>I built most of the server for a voice assistant with a mobile app. It listens, answers out loud in the user's language, and asks before it saves anything.</li>
+        <li>I write the tests that decide whether a change is good enough to release.</li>
+        <li class="tools">Python, FastAPI, LangGraph, PostgreSQL, Qdrant, Docker, React Native</li>
+      </ul></div></li>
+    <li><div><h3>Software Engineer, Clutch</h3><p class="when">2025 to 2026, Cairo</p></div>
+      <div><ul><li>Payments for a booking marketplace: splitting one bill between people, saved cards, and recovering payments when a confirmation never arrived.</li><li class="tools">Node.js, Express, MongoDB, Redis</li></ul></div></li>
+    <li><div><h3>Instructor, Information Technology Institute</h3><p class="when">Since 2025</p></div>
+      <div><ul><li>I teach software development, APIs and databases to people starting in the industry, and review their projects.</li></ul></div></li>
+    <li><div><h3>Software Engineer, Projmatic</h3><p class="when">2022 to 2023</p></div>
+      <div><ul><li>Node.js APIs, databases and internal tools.</li></ul></div></li>
+    <li><div><h3>Autonomous team leader, EVER Egypt</h3><p class="when">2020 to 2024, student electric vehicle competition</p></div>
+      <div><ul><li>I worked on how the car sees: lane detection, and camera detection combined with LiDAR, tested in simulation and then on the car. I later led the electrical systems.</li><li class="tools">YOLOv8, LiDAR, ROS, CoppeliaSim, Raspberry Pi</li></ul></div></li>
+  </ul>
+  <div class="cols">
+    <div><h3>Education</h3><p>MSc in Electronics and Communication Engineering, AI focus, Cairo University. In progress.</p><p>BSc in Electrical and Communication Engineering, South Valley University, 2024.</p></div>
+    <div><h3>Awards</h3><p>2nd place at Hack4Tech 2023, for detecting weeds among crops.</p><p>Took part in ECPC 2023, the Egyptian programming contest.</p></div>
+    <div><h3>Languages</h3><p>Arabic (native), English (fluent), French (basic).</p><p>Python most days, then TypeScript, SQL and C++.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+  <h2>Looking for someone who tests what they build?</h2>
+  <p>I'm open to AI and computer vision roles.</p>
+  <div class="go"><a href="mailto:ranianour334@gmail.com">ranianour334@gmail.com</a><a href="https://www.linkedin.com/in/rania-nour-4360071b4">LinkedIn</a><a href="https://github.com/Rania334">GitHub</a></div>
+  <p class="small">Road video from Udacity's CarND-LaneLines-P1. X-ray from the Kaggle Chest X-Ray Pneumonia dataset. Typeface: Overpass.</p>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
