@@ -124,7 +124,7 @@
     <li><strong>Arabic CV bias audit</strong><p>Does a model score a CV differently for a woman? I found no clear effect, after catching a mistake in my own first analysis.</p><a href="https://github.com/Rania334/arabic-cv-bias-audit">Code</a></li>
     <li><strong>Exercise rep counter</strong><p>Tracks the body from a webcam, measures joint angles and counts only full repetitions.</p><a href="https://github.com/Rania334/pose-rep-counter">Code</a></li>
     <li><strong>Obstacle warning on a Raspberry Pi</strong><p>A camera and a distance sensor decide together when to warn someone walking.</p><a href="https://github.com/Rania334/pi-obstacle-detection">Code</a></li>
-    <li><strong>Lane detection</strong><p>The video at the top of this page. Classical computer vision with no training, built on an open-source project by Kemal Ficici.</p><a href="https://github.com/Rania334/lane-detection">Code</a></li>
+    <li><strong>Lane detection</strong><p>The video at the top of this page. Classical computer vision with no training. It builds on an open-source project by Kemal Ficici. I added the distance from the lane centre, smoothing over time and live camera input.</p><a href="https://github.com/Rania334/lane-detection">Code</a></li>
     <li><strong>Insomnia from brain signals</strong><p>A neural network that sorts EEG recordings. My graduation project, rated Excellent.</p><a href="https://github.com/Rania334/EEG_Insomnia_Classifier">Code</a></li>
   </ul>
 </div></section>
@@ -156,24 +156,27 @@
   <ul class="jobs">
     <li><div><h3>AI Engineer, Volafolio</h3><p class="when">October 2025 to now, remote</p></div>
       <div><ul>
-        <li>I build systems that pull facts out of long financial documents, where each answer has to be traced back to the source text.</li>
+        <li>I build systems that pull facts out of long financial documents. The model finds and labels the sentences. Ordinary code checks every quote against the source and works out the dates.</li>
+        <li>I built a reader for scanned Arabic documents. It rebuilds each table from where the words sit on the page.</li>
         <li>I built most of the server for a voice assistant with a mobile app. It listens, answers out loud in the user's language, and asks before it saves anything.</li>
-        <li>I write the tests that decide whether a change is good enough to release.</li>
+        <li>I write the tests that decide whether a change is good enough to release. I save the old score first, so every change is compared with a real number.</li>
         <li class="tools">Python, FastAPI, LangGraph, PostgreSQL, Qdrant, Docker, React Native</li>
       </ul></div></li>
     <li><div><h3>Software Engineer, Clutch</h3><p class="when">2025 to 2026, Cairo</p></div>
-      <div><ul><li>Payments for a booking marketplace: splitting one bill between people, saved cards, and recovering payments when a confirmation never arrived.</li><li class="tools">Node.js, Express, MongoDB, Redis</li></ul></div></li>
+      <div><ul><li>Clutch was an auto parts and car service marketplace, now closed. I built split payments, saved cards, and a way to recover payments when a confirmation never arrived.</li>
+        <li>I fixed payments that clashed, such as the system cancelling a card payment that was still going through.</li>
+        <li>I built contracts generated in Arabic, and address search in Arabic and English that fits how Egyptian addresses work.</li><li class="tools">Node.js, Express, MongoDB, Redis</li></ul></div></li>
     <li><div><h3>Instructor, Information Technology Institute</h3><p class="when">Since 2025</p></div>
-      <div><ul><li>I teach software development, APIs and databases to people starting in the industry, and review their projects.</li></ul></div></li>
-    <li><div><h3>Software Engineer, Projmatic</h3><p class="when">2022 to 2023</p></div>
+      <div><ul><li>Teaching software development, APIs, databases and LLMs to people starting in the industry, and reviewing their projects.</li></ul></div></li>
+    <li><div><h3>Software Developer, Projmatic</h3><p class="when">2022 to 2023, remote</p></div>
       <div><ul><li>Node.js APIs, databases and internal tools.</li></ul></div></li>
     <li><div><h3>Autonomous team leader, EVER Egypt</h3><p class="when">2020 to 2024, student electric vehicle competition</p></div>
-      <div><ul><li>I worked on how the car sees: lane detection, and camera detection combined with LiDAR, tested in simulation and then on the car. I later led the electrical systems.</li><li class="tools">YOLOv8, LiDAR, ROS, CoppeliaSim, Raspberry Pi</li></ul></div></li>
+      <div><ul><li>I worked on how the car sees: lane detection, and camera detection combined with LiDAR, tested in simulation and then on the car. When it saw a pedestrian, it slowed down and stopped. I later led the electrical systems.</li><li><a href="https://github.com/Rania334/Autonomous_Detection_System">Cone and pedestrian detection code</a></li><li class="tools">YOLOv8, LiDAR, ROS, CoppeliaSim, Raspberry Pi</li></ul></div></li>
   </ul>
   <div class="cols">
     <div><h3>Education</h3><p>MSc in Electronics and Communication Engineering, AI focus, Cairo University. In progress.</p><p>BSc in Electrical and Communication Engineering, South Valley University, 2024.</p></div>
     <div><h3>Awards</h3><p>2nd place at Hack4Tech 2023, for detecting weeds among crops.</p><p>Took part in ECPC 2023, the Egyptian programming contest.</p></div>
-    <div><h3>Languages</h3><p>Arabic (native), English (fluent), French (basic).</p><p>Python most days, then TypeScript, SQL and C++.</p></div>
+    <div><h3>Languages</h3><p>Arabic (native), English (fluent), French (basic).</p><p>Python most days, then TypeScript and SQL. C++ for Arduino.</p></div>
   </div>
 </div></section>
 </main>
