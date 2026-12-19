@@ -1,6 +1,7 @@
 @font-face{font-family:Overpass;src:url(assets/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--sign:#ffc81f;--black:#141414;--road:#202327;--line:#d91f1a;
---bg:light-dark(#fff,#15171a);--ink:light-dark(#141414,#f3f2ee);--soft:light-dark(#55585d,#b4b7bc);--rule:light-dark(#d9d9d6,#383c42);--bar:light-dark(#141414,#f3f2ee);--rest:light-dark(#b9bbbd,#666b72);--hot:light-dark(#d91f1a,#ff6a5f)}
+--bg:#fff;--ink:#141414;--soft:#55585d;--rule:#d9d9d6;--bar:#141414;--rest:#b9bbbd;--hot:#d91f1a;--track:#ecebe7}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--ink:#f3f2ee;--soft:#b4b7bc;--rule:#383c42;--bar:#f3f2ee;--rest:#666b72;--hot:#ff6a5f;--track:#2a2e33}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -49,7 +50,7 @@ figcaption.cap{font-size:15px;color:var(--soft);margin-top:10px;line-height:1.45
 .bars{margin-top:24px;display:grid;gap:12px}
 .bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:16px;line-height:1.3}
 .bars b{font-weight:800;font-variant-numeric:tabular-nums}
-.bars i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:linear-gradient(var(--bar),var(--bar)) 0/var(--v) 100% no-repeat,light-dark(#ecebe7,#2a2e33)}
+.bars i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:linear-gradient(var(--bar),var(--bar)) 0/var(--v) 100% no-repeat,var(--track)}
 .bars .top i{background-image:linear-gradient(var(--sign),var(--sign))}
 .dots{display:grid;gap:16px;margin-top:24px}.dots div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .dots span{display:flex;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--rest)}.dots .y i{background:var(--sign);border-color:var(--black)}
