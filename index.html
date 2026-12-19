@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Rania Nour, AI engineer</title>
-<meta name="description" content="Projects by Rania Nour, an AI engineer in Cairo working on computer vision, LLM agents and retrieval.">
+<meta name="description" content="Projects by Rania Nour, an AI engineer in Cairo who builds LLM and computer vision systems.">
 <meta property="og:title" content="Rania Nour, AI engineer">
-<meta property="og:description" content="Computer vision, LLM agents and retrieval, with the test results.">
-<meta property="og:image" content="https://rania334.github.io/portfolio/assets/lane.jpg">
+<meta property="og:description" content="LLM and computer vision systems, with the test results.">
+<meta property="og:image" content="https://rania334.github.io/portfolio/assets/floorplan.png">
 <meta property="og:url" content="https://rania334.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23ffc81f' stroke='%23141414' stroke-width='2.5' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -24,15 +24,23 @@
   <div class="in">
     <div>
       <h1>Rania Nour builds AI that checks its own answers</h1>
-      <p class="lede">I'm an AI engineer in Cairo. I work on computer vision, LLM agents and search over documents, and I measure how often they are wrong.</p>
+      <p class="lede">I'm an AI engineer in Cairo. I build LLM and computer vision systems, and I measure how often they're wrong.</p>
       <div class="go"><a href="#work">See projects</a><a href="https://github.com/Rania334">GitHub</a><a href="mailto:ranianour334@gmail.com">Email me</a></div>
     </div>
-    <figure class="cam">
-      <video id="road" src="assets/lane.mp4" poster="assets/lane.jpg" muted loop playsinline preload="auto" aria-label="Road video with the detected lane drawn over it"></video>
-      <button class="pause" data-for="road">Play</button>
+    <figure class="cam hero">
+      <div class="cmp" id="cmp">
+        <img src="assets/plan-before.png" width="1000" height="1039" alt="A floor plan drawing of a flat">
+        <img class="over" src="assets/floorplan.png" width="1000" height="1039" alt="The same plan with the rooms, doors and windows the model found marked in colour">
+        <input type="range" id="wipe" min="0" max="100" value="38" aria-label="Compare the drawing with what the model found">
+      </div>
       <figcaption>
-        <svg class="trace" id="trace" role="img" aria-label="Distance from the lane centre over ten seconds, between 8 percent left and 2 percent right"></svg>
-        My <a href="https://github.com/Rania334/lane-detection">lane detector</a> on a road video. The line shows how far the car is from the lane centre, which is what a steering controller needs.
+        <p><b>A vision model read this floor plan.</b> Drag the line to see the drawing without its answer.</p>
+        <ul class="bars" aria-label="Building-rule verdicts that were correct">
+          <li>Small model, first answer<b>83%</b><i style="--v:83%"></i></li>
+          <li>After checks and one retry<b>95%</b><i style="--v:95%"></i></li>
+          <li class="top">Large model, same checks<b>100%</b><i style="--v:100%"></i></li>
+        </ul>
+        <p class="note">Correct verdicts out of 60, on 12 drawings. <a href="#floor">How it works</a></p>
       </figcaption>
     </figure>
   </div>
@@ -44,19 +52,18 @@
   <h2>Projects</h2>
   <p class="sub">Four to start with. Each one has its results, including what went wrong.</p>
 
-  <article class="case">
-    <figure><div class="plan"><img src="assets/floorplan.png" width="1000" height="1039" loading="lazy" alt="Floor plan with each room outlined in colour, doors marked red and windows marked blue"></div>
-      <figcaption class="cap">Every outline, door and window here comes from the model's answer. Drawing adapted from Swiss Dwellings (CC BY 4.0).</figcaption></figure>
+  <article class="case" id="floor">
+    <figure class="flow"><ol>
+      <li><b>Read</b>The model lists every room, door and window.</li>
+      <li><b>Check</b>Geometry looks for mistakes. Rooms can't overlap, and every door has to sit in a wall.</li>
+      <li><b>Try again</b>If something is wrong, the model gets the list of problems and one more try.</li>
+      <li><b>Ask a person</b>If it fails twice, the drawing is marked for someone to look at.</li>
+    </ol></figure>
     <div>
       <h3>Floor plan checker</h3>
-      <p>A vision model reads a floor plan, and plain geometry decides whether to believe it. Rooms can't overlap, and every door has to sit in a wall. If the answer fails twice, the drawing goes to a person.</p>
-      <ul class="bars" aria-label="Building-rule verdicts that were correct">
-        <li>Small model, first answer<b>83%</b><i style="--v:83%"></i></li>
-        <li>Small model, after checks and one retry<b>95%</b><i style="--v:95%"></i></li>
-        <li>Small model, large one only if checks fail<b>98%</b><i style="--v:98%"></i></li>
-        <li class="top">Large model, after checks and one retry<b>100%</b><i style="--v:100%"></i></li>
-      </ul>
-      <p class="note">Share of building-rule verdicts that were correct: 60 verdicts on 12 drawings, so this is a small pilot. The large model cost about 17 times more per drawing than the small one.</p>
+      <p>It reads a floor plan and checks it against written building rules, such as daylight in every bedroom. The model never marks its own work. Plain geometry does that.</p>
+      <p>The checks helped the cheap model most. Using the large model only when the checks failed got 98%, for about half the large model's price.</p>
+      <p class="note">A small pilot: 12 clean drawings. On 6 real scans, the large model got 97% and the small one 87%.</p>
       <p class="tools">Claude, LangGraph, Shapely, Pydantic</p>
       <div class="links"><a href="https://github.com/Rania334/floor-plan-checker">Code and results</a></div>
     </div>
@@ -75,26 +82,26 @@
       <h3>Paper research agents</h3>
       <p>Ask a question about computer vision, and agents search 300 paper abstracts for the answer. Every finding needs a quote, and code checks that the quote really is in the paper. If nothing passes, the system says it doesn't know.</p>
       <p>I built it two ways to compare them. The team without a planner rarely acted like a team: in 21 of 28 questions, the first agent finished alone.</p>
-      <p class="note">One run on questions I wrote myself. A gap of three questions is small.</p>
+      <p class="note">One run on a small set of questions, so a gap of three could be luck.</p>
       <p class="tools">LangGraph, Qdrant, FastAPI, Claude</p>
       <div class="links"><a href="https://github.com/Rania334/paper-research-agents">Code and results</a></div>
     </div>
   </article>
 
   <article class="case">
-    <figure><div class="vid"><video id="phone" src="assets/phone.mp4" poster="assets/phone.jpg" muted loop playsinline preload="metadata" aria-label="Overhead camera view of a seated person holding a phone, with a green box marked in use"></video><button class="pause" data-for="phone">Play</button></div>
-      <figcaption class="cap">The face is blurred by the program itself.</figcaption></figure>
+    <figure class="team">
+      <div><h4>Does a bigger adapter help?</h4>
+        <dl><div><dt>Smallest, rank 4</dt><dd>0.294</dd></div><div><dt>Largest, rank 64</dt><dd>0.276</dd></div></dl><p class="unit">Overlap with the right answer (ROUGE-L)</p></div>
+      <div><h4>Does training help in a medical exam?</h4>
+        <dl><div><dt>Before</dt><dd>45%</dd></div><div><dt>After</dt><dd>40.5%</dd></div></dl><p class="unit">Right answers on 200 exam questions</p></div>
+    </figure>
     <div>
-      <h3>Phone usage detection</h3>
-      <p>Finding a phone in a video is easy. Knowing whether someone is using it is harder. This combines object detection, body pose and tracking, then reports when each phone was in use.</p>
-      <p>My first version found nothing on security camera footage. The detector was shrinking each frame until the phone was about 22 pixels wide.</p>
-      <div class="dots">
-        <div><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p style="margin:0"><b>0 of 10</b> frames at 640 px</p></div>
-        <div class="y"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p style="margin:0"><b>10 of 10</b> frames at 1280 px</p></div>
-      </div>
-      <p class="note">Frames where the phone was found. Tested on one short clip, so there is no overall accuracy figure yet.</p>
-      <p class="tools">YOLOv8, YOLOv8-pose, ByteTrack, OpenCV</p>
-      <div class="links"><a href="https://github.com/Rania334/phone-usage-detection">Code and demo</a></div>
+      <h3>Fine-tuning a small LLM</h3>
+      <p>I trained Phi-3-mini on medical questions, changing one setting at a time to see what matters. An adapter 16 times smaller scored just as well as the largest one.</p>
+      <p>Training did not make it better at medicine. Its exam score went from 45% to 40.5%. The overlap score I tuned with only compares wording, so it can't tell whether an answer is medically right.</p>
+      <p class="note">The exam drop is small enough to be chance. What the test does show is no improvement.</p>
+      <p class="tools">PyTorch, QLoRA, DoRA, Hugging Face</p>
+      <div class="links"><a href="https://github.com/Rania334/qlora-medical-qa">Code and results</a></div>
     </div>
   </article>
 
@@ -116,17 +123,34 @@
   </article>
 </div></section>
 
-<section style="padding-top:0"><div class="in">
-  <h2>More projects</h2>
+<section id="llm" style="padding-top:0"><div class="in">
+  <h2>More LLM and backend work</h2>
   <ul class="more">
     <li><strong>Kitchen assistant</strong><p>An Arabic and English agent that uses a database, and asks before it changes anything. It chose the right action in 18 of 18 test requests.</p><a href="https://github.com/Rania334/kitchen-assistant">Code</a></li>
     <li><strong>Split payments API</strong><p>Several people pay one order. It handles repeated requests, lost messages, and two payments arriving at the same moment.</p><a href="https://github.com/Rania334/split-payments-api">Code</a></li>
-    <li><strong>Fine-tuning a small LLM</strong><p>What matters when training Phi-3-mini on medical questions. A 16 times smaller adapter scored just as well.</p><a href="https://github.com/Rania334/qlora-medical-qa">Code</a></li>
     <li><strong>Arabic CV bias audit</strong><p>Does a model score a CV differently for a woman? I found no clear effect, after catching a mistake in my own first analysis.</p><a href="https://github.com/Rania334/arabic-cv-bias-audit">Code</a></li>
+  </ul>
+</div></section>
+
+<section id="vision" style="padding-top:0"><div class="in">
+  <h2>Computer vision</h2>
+  <div class="clips">
+    <figure class="cam"><video id="phone" src="assets/phone.mp4" poster="assets/phone.jpg" muted loop playsinline preload="metadata" aria-label="Overhead camera view of a seated person holding a phone, with a green box marked in use"></video><button class="pause" data-for="phone">Play</button>
+      <figcaption>Phone usage detection. The program blurs the face itself.</figcaption></figure>
+    <figure class="cam">
+      <video id="road" src="assets/lane.mp4" poster="assets/lane.jpg" muted loop playsinline preload="auto" aria-label="Road video with the detected lane drawn over it"></video>
+      <button class="pause" data-for="road">Play</button>
+      <figcaption>
+        <svg class="trace" id="trace" role="img" aria-label="Distance from the lane centre over ten seconds, between 8 percent left and 2 percent right"></svg>
+        My lane detector on a road video. The line shows how far the car is from the lane centre, which is what a steering controller needs.
+      </figcaption>
+    </figure>
+  </div>
+  <ul class="more">
+    <li><strong>Phone usage detection</strong><p>Works out whether a phone is really being used, from body pose and tracking. My first version found the phone in 0 of 10 security camera frames, because each frame was shrunk too much. Now it finds it in 10 of 10.</p><a href="https://github.com/Rania334/phone-usage-detection">Code</a></li>
+    <li><strong>Lane detection</strong><p>Finds the lane and how far the car is from its centre. Classical computer vision with no training. It builds on an open-source project by Kemal Ficici. I added the distance from the lane centre, smoothing over time and live camera input.</p><a href="https://github.com/Rania334/lane-detection">Code</a></li>
     <li><strong>Exercise rep counter</strong><p>Tracks the body from a webcam, measures joint angles and counts only full repetitions.</p><a href="https://github.com/Rania334/pose-rep-counter">Code</a></li>
     <li><strong>Obstacle warning on a Raspberry Pi</strong><p>A camera and a distance sensor decide together when to warn someone walking.</p><a href="https://github.com/Rania334/pi-obstacle-detection">Code</a></li>
-    <li><strong>Lane detection</strong><p>The video at the top of this page. Classical computer vision with no training. It builds on an open-source project by Kemal Ficici. I added the distance from the lane centre, smoothing over time and live camera input.</p><a href="https://github.com/Rania334/lane-detection">Code</a></li>
-    <li><strong>Insomnia from brain signals</strong><p>A neural network that sorts EEG recordings. My graduation project, rated Excellent.</p><a href="https://github.com/Rania334/EEG_Insomnia_Classifier">Code</a></li>
   </ul>
 </div></section>
 
@@ -194,6 +218,6 @@
   <div class="go"><a href="mailto:ranianour334@gmail.com">ranianour334@gmail.com</a><a href="https://www.linkedin.com/in/rania-nour-4360071b4">LinkedIn</a><a href="https://github.com/Rania334">GitHub</a></div>
   <p class="small">Road video from Udacity's CarND-LaneLines-P1. X-ray from the Kaggle Chest X-Ray Pneumonia dataset. Typeface: Overpass.</p>
 </div></footer>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

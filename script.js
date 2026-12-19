@@ -7,6 +7,15 @@ const svg = (tag, attrs, text) => {
   return el;
 };
 
+// Floor plan comparison: the handle moves the edge between the drawing and the model's answer.
+$("wipe").addEventListener("input", e => {
+  const x = +e.target.value, w = $("cmp").clientWidth;
+  // The handle is 44px wide, so its centre travels from 22px to w - 22px.
+  $("cmp").style.setProperty("--x", `${22 + x / 100 * (w - 44)}px`);
+});
+$("wipe").dispatchEvent(new Event("input"));
+addEventListener("resize", () => $("wipe").dispatchEvent(new Event("input")));
+
 // Videos: play when visible, unless the visitor paused them or prefers less motion.
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 for (const button of document.querySelectorAll(".pause")) {
